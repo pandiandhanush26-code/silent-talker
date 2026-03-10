@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Sign Language to Speech System</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="app-title-block">
+          <h1>AI Sign Language to Speech System</h1>
+          <p class="subtitle">
+            Real-time hand gesture recognition and speech synthesis
+          </p>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="card video-card">
+          <div class="card-header">
+            <h2>Live Camera Feed</h2>
+            <p class="card-caption">Show your hand gesture to the camera</p>
+          </div>
+          <div class="card-body video-body">
+            <img
+              src="{{ url_for('video') }}"
+              alt="Live video stream"
+              class="video-feed"
+            />
+          </div>
+        </section>
+
+        <section class="card info-card">
+          <div class="card-header">
+            <h2>Recognition Status</h2>
+          </div>
+          <div class="card-body">
+            <div class="status-row">
+              <span class="status-label">Detected Gesture</span>
+              <span id="gesture-text" class="status-value">
+                Waiting for hand...
+              </span>
+            </div>
+
+            <div class="status-row sentence-row">
+              <span class="status-label">Sentence</span>
+              <span id="sentence-text" class="status-value sentence-value">
+              </span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <button id="reset-btn" class="btn-primary">Reset Sentence</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Silent Talker · AI Sign Language Prototype</span>
+      </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
